@@ -25,6 +25,9 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
+# Claude Code 本地会话/缓存
+.claude/
+
 # Coverage
 coverage/
 .nyc_output/
