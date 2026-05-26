@@ -30,8 +30,9 @@
 - [ ] `pnpm dlx @nestjs/cli new backend --package-manager pnpm --strict`
 - [ ] 删 `backend/.git`
 - [ ] 启动 `pnpm start:dev` 看 Hello World
+- [ ] `pnpm add class-validator class-transformer` (ValidationPipe 运行时依赖)
 - [ ] `main.ts` 加 CORS + 全局 `ValidationPipe`
-- [ ] 再启动一次确认
+- [ ] 再启动一次确认 (无 `class-validator package is missing` 错误)
 - [ ] commit
 
 ### Task 1.2 — 接入 TypeORM + 环境变量  *(commit)*
@@ -55,7 +56,7 @@
 ## Phase 2 — Auth
 
 ### Task 2.1 — 装 auth 依赖  *(commit)*
-- [ ] `pnpm add @nestjs/passport @nestjs/jwt passport passport-jwt bcrypt class-validator class-transformer`
+- [ ] `pnpm add @nestjs/passport @nestjs/jwt passport passport-jwt bcrypt`
 - [ ] `pnpm add -D @types/passport-jwt @types/bcrypt`
 - [ ] commit
 

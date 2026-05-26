@@ -165,7 +165,17 @@ Expected: 终端打印 `Nest application successfully started` + `Application is
 
 Ctrl+C 停掉。
 
-- [ ] **Step 4: 配置 main.ts 启用 CORS 和全局 ValidationPipe**
+- [ ] **Step 4: 安装 class-validator 和 class-transformer**
+
+`ValidationPipe` 是 NestJS 内置的,但它**运行时**需要 `class-validator` 读 DTO 上的装饰器、`class-transformer` 做类型转换。这两个包 NestJS 脚手架不预装,要手动加:
+
+```bash
+pnpm add class-validator class-transformer
+```
+
+不装这两个包的话,启动会看到 `[PackageLoader] The "class-validator" package is missing` 的 ERROR,且 DTO 校验静默失效。
+
+- [ ] **Step 5: 配置 main.ts 启用 CORS 和全局 ValidationPipe**
 
 Modify `backend/src/main.ts`:
 
@@ -195,14 +205,14 @@ async function bootstrap() {
 bootstrap();
 ```
 
-- [ ] **Step 5: 再启动一次确认没报错**
+- [ ] **Step 6: 再启动一次确认没报错**
 
 ```bash
 pnpm start:dev
 ```
-应再次看到 successfully started。Ctrl+C 停掉。
+应再次看到 successfully started,且**无** `class-validator package is missing` 的 ERROR。Ctrl+C 停掉。
 
-- [ ] **Step 6: Commit**
+- [ ] **Step 7: Commit**
 
 ```bash
 cd ..
@@ -502,13 +512,15 @@ git commit -m "feat(backend): 定义 User/Todo entity 与 UsersService"
 **Files:**
 - (依赖安装)
 
-- [ ] **Step 1: 安装 passport + jwt + bcrypt + class-validator**
+- [ ] **Step 1: 安装 passport + jwt + bcrypt**
 
 Run (在 `backend/`):
 ```bash
-pnpm add @nestjs/passport @nestjs/jwt passport passport-jwt bcrypt class-validator class-transformer
+pnpm add @nestjs/passport @nestjs/jwt passport passport-jwt bcrypt
 pnpm add -D @types/passport-jwt @types/bcrypt
 ```
+
+> 注:`class-validator` 和 `class-transformer` 已在 Task 1.1 Step 4 装过,这里不重复。
 
 - [ ] **Step 2: Commit**
 
